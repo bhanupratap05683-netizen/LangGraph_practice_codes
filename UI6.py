@@ -203,19 +203,7 @@ try:
         logging.info(f"✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
     except Exception as e:
         logging.error(f"Failed to write CSV: {e}")
-async def parse_resume_local_async(
-    raw_text: str, model_name: str = "qwen2.5-coder:7b"
-) -> ResumeData:
-    system_prompt = (
-        "You are an expert recruitment parser. Extract all candidate information from the resume text into the required JSON format.\n\n"
-        "EXTRACTION RULES:\n"
-        "- NAME: Found at the very beginning of the document.\n"
-        "- EMAIL & PHONE: Extract exactly as printed near the contact header.\n"
-        "- EDUCATION: Extract degree name and institution as a list of strings.\n"
-        "- SKILLS: Extract all technical, coding, software, and financial tools.\n"
-        "- YEARS OF EXPERIENCE: Calculate the total career duration across all positions.\n"
-        "- LAST 3 JOB TITLES: Extract the recent job designations."
-    )
+)
     resume_json = resume_data.model_dump_json(indent=2)
     empty_details_str = ", ".join(empty_details) if empty_details else "None"
 
