@@ -7,6 +7,7 @@ import os
 import async
 import genai
 import Chatgpt,Openai
+from Mistrial import mistrialai
 # --- CONFIGURABLE CONSTANTS ---
 INPUT_FOLDER = "./resumes"          # Folder containing the 50 PDF resumes
 OUTPUT_CSV = "./top_ten_resumes.csv" # Output file path
