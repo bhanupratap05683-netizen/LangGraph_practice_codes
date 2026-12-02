@@ -301,3 +301,12 @@ async def match_resume_to_job_async(
         "- REASONS FOR MISMATCH: Highlight areas where the candidate falls short.\n"
         "- MISSING SKILLS: List specific technical skills, tools, or qualifications explicitly mentioned in the job description but absent."
     )
+    print("\n" + "="*90)
+    print("🏆 TOP 10 RANKED CANDIDATES 🏆")
+    print("="*90)
+    for res in ranked_results[:10]:
+        if res["status"] == "Success":
+            print(f"Rank #{res['rank']:<2} | Score: {res['match_score']:<3}/100 | Name: {res['name']:<20} | File: {res['file_name']}")
+            print(f"  ↳ Skills: {res['skills']}")
+            print(f"  ↳ Match:  {res['reasons_for_match'][:120]}...")
+            print("-" * 90)
