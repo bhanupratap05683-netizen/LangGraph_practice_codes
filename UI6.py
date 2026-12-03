@@ -310,3 +310,8 @@ async def match_resume_to_job_async(
             print(f"  ↳ Skills: {res['skills']}")
             print(f"  ↳ Match:  {res['reasons_for_match'][:120]}...")
             print("-" * 90)
+class MatchEvaluation(BaseModel):
+    match_score: int = Field(description="Match score between 0 and 100")
+    reasons_for_match: List[str] = Field(description="List of reasons why the resume matches the job description")
+    reasons_for_mismatch: List[str] = Field(description="List of reasons why the resume does not fully match the job description")
+    missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
