@@ -315,3 +315,17 @@ class MatchEvaluation(BaseModel):
     reasons_for_match: List[str] = Field(description="List of reasons why the resume matches the job description")
     reasons_for_mismatch: List[str] = Field(description="List of reasons why the resume does not fully match the job description")
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
+csv_columns = [
+        "rank", "file_name", "name", "email", "phone", "years_of_experience", 
+        "match_score", "skills", "reasons_for_match", "reasons_for_mismatch", 
+        "missing_skills", "status"
+    ]
+    
+    try:
+        with open(OUTPUT_CSV, mode='w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=csv_columns)
+            writer.writeheader()
+            writer.writerows(ranked_results)
+        logging.info(f"✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
+    except Exception as e:
+        logging.error(f"Failed to write CSV: {e}")
