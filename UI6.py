@@ -346,9 +346,6 @@ try:
 except ImportError:
     HAS_TQDM = False
     print("⚠️ Warning: tqdm not installed. Install with 'pip install tqdm' for progress bars.")
-
-import ollama
-from pydantic import BaseModel, Field
 def get_empty_or_missing_details(data: ResumeData) -> List[str]:
     missing = []
     if not data.name or data.name == "Unknown":
