@@ -333,3 +333,19 @@ def chunk_list(lst: list, chunk_size: int):
     """Yield successive chunk_size-sized chunks from lst (Batch Chunking)."""
     for i in range(0, len(lst), chunk_size):
         yield lst[i:i + chunk_size]
+try:
+    import fitz  # PyMuPDF
+    HAS_PYMUPDF = True
+except ImportError:
+    HAS_PYMUPDF = False
+    print("❌ Warning: PyMuPDF not installed. Install with 'pip install pymupdf'")
+
+try:
+    from tqdm.asyncio import tqdm_asyncio
+    HAS_TQDM = True
+except ImportError:
+    HAS_TQDM = False
+    print("⚠️ Warning: tqdm not installed. Install with 'pip install tqdm' for progress bars.")
+
+import ollama
+from pydantic import BaseModel, Field
