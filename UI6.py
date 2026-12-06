@@ -363,3 +363,13 @@ def get_empty_or_missing_details(data: ResumeData) -> List[str]:
     if not data.last_3_job_titles:
         missing.append("Job titles are missing")
     return missing
+def chunk_text(text: str, max_words: int = 3000) -> str:
+    """
+    Text Chunking: Truncates text if it exceeds a reasonable word limit.
+    Prevents context window overflow while retaining the most critical info (usually at the top of resumes).
+    """
+    words = text.split()
+    if len(words) > max_words:
+        logging.warning("Text exceeds limit. Truncating to prevent context overflow.")
+        return " ".join(words[:max_words]) + "\n\n[Note: Resume text was truncated due to length.]"
+    return text
