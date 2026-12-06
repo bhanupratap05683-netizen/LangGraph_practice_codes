@@ -383,3 +383,10 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
             if not raw_text.strip():
                 raise ValueError("No text could be extracted from the PDF.")
       
+    if not result.email:
+        result.email = extract_email_fallback(raw_text)
+    if not result.phone:
+        result.phone = extract_phone_fallback(raw_text)
+
+    result.last_3_job_titles = result.last_3_job_titles[:3]
+    return result
