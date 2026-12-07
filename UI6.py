@@ -406,3 +406,13 @@ def chunk_list(lst: list, chunk_size: int):
     """Yield successive chunk_size-sized chunks from lst (Batch Chunking)."""
     for i in range(0, len(lst), chunk_size):
         yield lst[i:i + chunk_size]
+async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
+    """Processes a single resume with concurrency control."""
+    async with semaphore:
+        file_name = os.path.basename(pdf_path)
+        try:
+            raw_text = extract_text_from_pdf(pdf_path)
+            
+            if not raw_text.strip():
+                raise ValueError("No text could be extracted from the PDF.")
+      
