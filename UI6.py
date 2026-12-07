@@ -390,3 +390,15 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
 
     result.last_3_job_titles = result.last_3_job_titles[:3]
     return result
+response = await asyncio.to_thread(
+        ollama.chat,
+        model=model_name,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"Extract all details from this resume text:\n\n{raw_text}"},
+        ],
+        format=ResumeData.model_json_schema(),
+        options={"temperature": 0.0, "num_ctx": 4096},
+    )
+
+    result = ResumeData.model_validate_json(response.message.content)
