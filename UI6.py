@@ -429,3 +429,6 @@ async def main_async():
         os.makedirs(INPUT_FOLDER, exist_ok=True)
         logging.error(f"Input folder '{INPUT_FOLDER}' was missing. It has been created. Please add PDF resumes and run again.")
         return
+# 3. Setup Concurrency Control
+    semaphore = asyncio.Semaphore(MAX_CONCURRENT_TASKS)
+    all_results = []
