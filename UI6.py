@@ -423,3 +423,9 @@ try:
     except Exception as e:
         logging.error(f"Error reading PDF {pdf_path}: {e}")
     return text
+async def main_async():
+    # 1. Validate Input Folder
+    if not os.path.isdir(INPUT_FOLDER):
+        os.makedirs(INPUT_FOLDER, exist_ok=True)
+        logging.error(f"Input folder '{INPUT_FOLDER}' was missing. It has been created. Please add PDF resumes and run again.")
+        return
