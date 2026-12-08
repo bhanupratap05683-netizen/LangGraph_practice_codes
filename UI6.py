@@ -416,3 +416,10 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
             if not raw_text.strip():
                 raise ValueError("No text could be extracted from the PDF.")
       
+try:
+        with fitz.open(pdf_path) as doc:
+            for page in doc:
+                text += page.get_text()
+    except Exception as e:
+        logging.error(f"Error reading PDF {pdf_path}: {e}")
+    return text
