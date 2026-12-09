@@ -424,3 +424,6 @@ async def main_async():
 # 3. Setup Concurrency Control
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_TASKS)
     all_results = []
+def extract_email_fallback(text: str) -> str:
+    match = re.search(r"[\w\.-]+@[\w\.-]+\.\w+", text)
+    return match.group(0) if match else ""
