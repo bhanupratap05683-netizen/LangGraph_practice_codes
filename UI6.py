@@ -435,3 +435,7 @@ def extract_email_fallback(text: str) -> str:
         logging.info(f"✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
     except Exception as e:
         logging.error(f"Failed to write CSV: {e}")
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
