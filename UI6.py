@@ -444,10 +444,4 @@ try:
     HAS_PYMUPDF = True
 except ImportError:
     HAS_PYMUPDF = False
-    print("❌ Warning: PyMuPDF not installed. Install with 'pip install pymupdf'")
-try:
-    import fitz  # PyMuPDF
-    HAS_PYMUPDF = True
-except ImportError:
-    HAS_PYMUPDF = False
     print("Warning: PyMuPDF not installed. Install with 'pip install pymupdf' to enable PDF handling.")
