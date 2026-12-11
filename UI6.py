@@ -456,4 +456,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
     except Exception as e:
         print(f"Error reading PDF {pdf_path}: {e}")
     return text
-
+if len(words) > max_words:
+        logging.warning("Text exceeds limit. Truncating to prevent context overflow.")
+        return " ".join(words[:max_words]) + "\n\n[Note: Resume text was truncated due to length.]"
+    return text
