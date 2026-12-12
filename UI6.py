@@ -58,11 +58,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
         "- YEARS OF EXPERIENCE: Calculate the total career duration across all positions.\n"
         "- LAST 3 JOB TITLES: Extract the recent job designations."
 ")
-async def match_resume_to_job_async(
-    resume_data: ResumeData, 
-    empty_details: List[str],
-    job_description: str, 
-    model_name: str = MODEL_NAME
+
 ) -> MatchEvaluation:
     system_prompt = (
     
