@@ -460,3 +460,13 @@ if len(words) > max_words:
         logging.warning("Text exceeds limit. Truncating to prevent context overflow.")
         return " ".join(words[:max_words]) + "\n\n[Note: Resume text was truncated due to length.]"
     return text
+response = await asyncio.to_thread(
+        ollama.chat,
+        model=model_name,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"Extract all details from this resume text:\n\n{raw_text}"},
+        ],
+        format=ResumeData.model_json_schema(),
+        options={"temperature": 0.0, "num_ctx": 4096},
+)
