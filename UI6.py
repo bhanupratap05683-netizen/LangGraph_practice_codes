@@ -59,13 +59,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
         "- LAST 3 JOB TITLES: Extract the recent job designations."
 ")
 
-) -> MatchEvaluation:
-    system_prompt = (
-    
-    )
-    try:
-    import fitz  # PyMuPDF
-    HAS_PYMUPDF = True
+) -> 
 except ImportError:
     HAS_PYMUPDF = False
     print("Warning: PyMuPDF not installed. Install with 'pip install pymupdf' to enable PDF handling.")
