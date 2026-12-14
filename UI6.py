@@ -60,9 +60,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
 ")
 
 ) -> 
-except ImportError:
-    HAS_PYMUPDF = False
-    print("Warning: PyMuPDF not installed. Install with 'pip install pymupdf' to enable PDF handling.")
+. Install with 'pip install pymupdf' to enable PDF handling.")
 
 
     
