@@ -119,9 +119,7 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
     """Processes a single resume with concurrency control."""
     async with semaphore:
         file_name = os.path.basename(pdf_path)
-        try:
-            raw_text = extract_text_from_pdf(pdf_path)
-            
+        
             if not raw_text.strip():
                 raise ValueError("No text could be extracted from the PDF.")
             
