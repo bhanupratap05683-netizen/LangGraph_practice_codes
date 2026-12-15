@@ -107,12 +107,7 @@ if prompt := st.chat_input("Apna sawaal yahan likhein..."):
                 "content": f"Extract all details from this resume text:\n\n{raw_text}",
             },
         ],
-        format=ResumeData.model_json_schema(),
-        options={
-            "temperature": 0.0,
-            "num_ctx": 4096,
-        },
-    )
+        
 
 
     words = text.split()
