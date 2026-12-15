@@ -84,9 +84,7 @@ class MatchEvaluation(BaseModel):
             writer.writeheader()
             writer.writerows(ranked_results)
         logging.info(f"✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
-    except Exception as e:
-        logging.error(f"Failed to write CSV: {e}")
-
+    
 # Update mode if changed
     if selected_mode != st.session_state.current_mode:
         st.session_state.current_mode = selected_mode
