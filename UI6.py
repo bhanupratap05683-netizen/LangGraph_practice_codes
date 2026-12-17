@@ -72,9 +72,7 @@ class MatchEvaluation(BaseModel):
         
         
 # Update mode if changed
-    if selected_mode != st.session_state.current_mode:
-        st.session_state.current_mode = selected_mode
-        st.rerun() # Rerun to update the UI title immediately
+     the UI title immediately
 
 if prompt := st.chat_input("Apna sawaal yahan likhein..."):
     # 1. Display user message
