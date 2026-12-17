@@ -59,7 +59,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
         "- LAST 3 JOB TITLES: Extract the recent job designations."
 ")
 
-) -> Install with 'pip install pymupdf' to enable PDF handling.")
+ -> Install with 'pip install pymupdf' to enable PDF handling.")
 
 
     
@@ -78,13 +78,7 @@ class MatchEvaluation(BaseModel):
         format=MatchEvaluation.model_json_schema(),
         options={"temperature": 0.0, "num_ctx": 4096},
     )
-        try:
-        with open(OUTPUT_CSV, mode='w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=csv_columns)
-            writer.writeheader()
-            writer.writerows(ranked_results)
-        logging.info(f"✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
-    
+        
 # Update mode if changed
     if selected_mode != st.session_state.current_mode:
         st.session_state.current_mode = selected_mode
