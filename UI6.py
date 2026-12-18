@@ -72,10 +72,7 @@ class MatchEvaluation(BaseModel):
         
         
 # 
-if prompt := st.chat_input("Apna sawaal yahan likhein..."):
-    # 1. Display user message
-    with st.chat_message("user"):
-        st.markdown(prompt)
+
 
     response = await asyncio.to_thread(
         ollama.chat,
