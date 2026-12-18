@@ -71,9 +71,7 @@ class MatchEvaluation(BaseModel):
     response = await asyncio.to_thread(
         
         
-# Update mode if changed
-     the UI title immediately
-
+# 
 if prompt := st.chat_input("Apna sawaal yahan likhein..."):
     # 1. Display user message
     with st.chat_message("user"):
