@@ -74,16 +74,7 @@ class MatchEvaluation(BaseModel):
 # 
 
 
-    response = await asyncio.to_thread(
-        ollama.chat,
-        model=model_name,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {
-                "role": "user",
-                "content": f"Extract all details from this resume text:\n\n{raw_text}",
-            },
-        ],
+    
         
 
 
