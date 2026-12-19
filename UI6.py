@@ -70,7 +70,6 @@ class MatchEvaluation(BaseModel):
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
     response = await asyncio.to_thread(
         
-        
 # 
 
 
