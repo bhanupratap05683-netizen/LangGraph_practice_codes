@@ -87,11 +87,7 @@ class MatchEvaluation(BaseModel):
         
 
 
-    words = text.split()
-    if len(words) > max_words:
-        logging.warning("Text exceeds limit. Truncating to prevent context overflow.")
-        return " ".join(words[:max_words]) + "\n\n[Note: Resume text was truncated due to length.]"
-    return text
+    
 async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
     """Processes a single resume with concurrency control."""
     async with semaphore:
