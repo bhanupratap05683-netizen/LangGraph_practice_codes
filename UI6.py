@@ -126,9 +126,6 @@ try:
     except Exception as e:
         logging.error(f"Failed to write CSV: {e}")
 )
-    resume_json = resume_data.model_dump_json(indent=2)
-    empty_details_str = ", ".join(empty_details) if empty_details else "None"
-
     response = await asyncio.to_thread(
         ollama.chat,
         model=model_name,
