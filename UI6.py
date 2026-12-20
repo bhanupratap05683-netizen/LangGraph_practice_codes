@@ -68,16 +68,7 @@ class MatchEvaluation(BaseModel):
     reasons_for_match: List[str] = Field(description="List of reasons why the resume matches the job description")
     reasons_for_mismatch: List[str] = Field(description="List of reasons why the resume does not fully match the job description")
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
-    response = await asyncio.to_thread(
-        
-# 
-
-
-    
-        
-
-
-    
+    response = await asyncio.to_thread(  
 async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
     """Processes a single resume with concurrency control."""
     async with semaphore:
