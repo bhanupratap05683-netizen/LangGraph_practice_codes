@@ -57,11 +57,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
         "- SKILLS: Extract all technical, coding, software, and financial tools.\n"
         "- YEARS OF EXPERIENCE: Calculate the total career duration across all positions.\n"
         "- LAST 3 JOB TITLES: Extract the recent job designations."
-")
-
- -> 
-
-    
+") 
 class MatchEvaluation(BaseModel):
     match_score: int = Field(description="Match score between 0 and 100")
     reasons_for_match: List[str] = Field(description="List of reasons why the resume matches the job description")
