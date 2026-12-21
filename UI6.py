@@ -59,8 +59,7 @@ async def parse_resume_local_async(raw_text: str, model_name: str = MODEL_NAME) 
         "- LAST 3 JOB TITLES: Extract the recent job designations."
 ")
 
- -> Install with 'pip install pymupdf' to enable PDF handling.")
-
+ -> 
 
     
 class MatchEvaluation(BaseModel):
