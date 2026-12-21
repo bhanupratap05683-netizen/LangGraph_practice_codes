@@ -141,7 +141,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
         print(f"Error reading PDF {pdf_path}: {e}")
     return text
 def parse_resume_local(
-    raw_text: str, model_name: str = "qwen2.5-coder:7b"
+ qwen2.5-coder:7b"
 async def match_resume_to_job_async(
     resume_data: ResumeData, 
     empty_details: List[str],
