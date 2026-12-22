@@ -64,20 +64,6 @@ class MatchEvaluation(BaseModel):
     reasons_for_mismatch: List[str] = Field(description="List of reasons why the resume does not fully match the job description")
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
     response = await asyncio.to_thread(  
-async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
-    """Processes a single resume with concurrency control."""        
-            # Apply text chunking/truncation for safety
-            safe_text = chunk_text(raw_text, max_words=3000)
-            
-            # 1. Parse Resume
-            data = await parse_resume_local_async(safe_text)
-            
-            # 2. Identify missing details
-            empty_details = get_empty_or_missing_details(data)
-            
-            # 3. Evaluate Match
-            match_eval = await match_resume_to_job_async(data, empty_details, TARGET_JOB_DESCRIPTION)
-
             return {
                 "file_name": file_name,
                 "name": data.name,
