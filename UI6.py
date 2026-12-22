@@ -65,13 +65,7 @@ class MatchEvaluation(BaseModel):
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
     response = await asyncio.to_thread(  
 async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
-    """Processes a single resume with concurrency control."""
-    async with semaphore:
-        file_name = os.path.basename(pdf_path)
-        
-            if not raw_text.strip():
-                raise ValueError("No text could be extracted from the PDF.")
-            
+    """Processes a single resume with concurrency control."""        
             # Apply text chunking/truncation for safety
             safe_text = chunk_text(raw_text, max_words=3000)
             
