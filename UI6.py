@@ -92,11 +92,6 @@ class MatchEvaluation(BaseModel):
         "- REASONS FOR MISMATCH: Highlight areas where the candidate falls short.\n"
         "- MISSING SKILLS: List specific technical skills, tools, or qualifications explicitly mentioned in the job description but absent."
     )
-try:
-        "✅ Successfully exported all {len(ranked_results)} results to '{OUTPUT_CSV}'")
-    except Exception as e:
-        logging.error(f"Failed to write CSV: {e}")
-)
     response = await asyncio.to_thread(
         ollama.chat,
         model=model_name,
