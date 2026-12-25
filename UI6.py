@@ -104,9 +104,7 @@ class MatchEvaluation(BaseModel):
     ) 
     text = ""
     try:
-        with fitz.open(pdf_path) as doc:
-            for page in doc:
-                text += page.get_text()
+         t_text()
     except Exception as e:
         print(f"Error reading PDF {pdf_path}: {e}")
     return text
