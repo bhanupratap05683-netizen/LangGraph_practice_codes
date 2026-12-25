@@ -264,7 +264,7 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
         try:
             raw_text = extract_text_from_pdf(pdf_path)
             
-            if not raw_text.strip():
+             not raw_text.strip():
                 raise ValueError("No text could be extracted from the PDF.")
       
     if not result.email:
