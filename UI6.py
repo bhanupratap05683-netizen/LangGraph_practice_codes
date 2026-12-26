@@ -136,10 +136,7 @@ class ResumeData(BaseModel):
     last_3_job_titles: List[str] = Field(default_factory=list, description="List of recent job titles held by candidate")
 async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
     """Processes a single resume with concurrency control."""
-    async with semaphore:
-        file_name = os.path.basename(pdf_path)
-        try:
-            raw_text = extract_text_from_pdf(pdf_path)
+    ct_text_from_pdf(pdf_path)
             
             if not raw_text.strip():
                 raise ValueError("No text could be extracted from the PDF.")
