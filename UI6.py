@@ -78,11 +78,7 @@ class MatchEvaluation(BaseModel):
                 "status": "Success"
             }
  
- async def match_resume_to_job_async(
-    resume_data: ResumeData, 
-    empty_details: List[str],
-    job_description: str, 
-    model_name: str = MODEL_NAME
+ 
 ) -> MatchEvaluation:
     system_prompt = (
         "You are an expert recruitment matcher. Compare the candidate's parsed resume data with the provided job description.\n\n"
