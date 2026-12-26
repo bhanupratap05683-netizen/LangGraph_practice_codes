@@ -100,10 +100,7 @@ class MatchEvaluation(BaseModel):
     ) 
     text = ""
     try:
-         t_text()
-    except Exception as e:
-        print(f"Error reading PDF {pdf_path}: {e}")
-    return text
+         
 
 async def match_resume_to_job_async(
     resume_data: ResumeData, 
