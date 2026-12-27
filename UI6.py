@@ -119,8 +119,7 @@ async def match_resume_to_job_async(
         result.phone = extract_phone_fallback(raw_text)
 
     # Ensure max 3 titles cleanly
-    result.last_3_job_titles = result.last_3_job_titles[:3]
-
+    
     return result
 class ResumeData(BaseModel):
     name: str = Field(default="Unknown", description="Full name of the candidate")
