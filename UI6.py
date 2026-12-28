@@ -112,15 +112,7 @@ async def match_resume_to_job_async(
         "- REASONS FOR MISMATCH: Highlight areas where the candidate falls short.\n"
         "- MISSING SKILLS: List specific technical skills, tools, or qualifications explicitly mentioned in the job description but absent."
     )
-    # Fallback checks: If the LLM returned empty strings for contact info, fill via regex
-    if not result.email:
-        result.email = extract_email_fallback(raw_text)
-    if not result.phone:
-        result.phone = extract_phone_fallback(raw_text)
-
-    # Ensure max 3 titles cleanly
-    
-    return result
+return result
 class ResumeData(BaseModel):
     name: str = Field(default="Unknown", description="Full name of the candidate")
     email: str = Field(default="", description="Candidate's email address")
