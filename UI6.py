@@ -189,13 +189,6 @@ def chunk_list(lst: list, chunk_size: int):
     for i in range(0, len(lst), chunk_size):
         yield lst[i:i + chunk_size]
 try:
-    import fitz  # PyMuPDF
-    HAS_PYMUPDF = True
-except ImportError:
-    HAS_PYMUPDF = False
-    print("❌ Warning: PyMuPDF not installed. Install with 'pip install pymupdf'")
-
-try:
     from tqdm.asyncio import tqdm_asyncio
     HAS_TQDM = True
 except ImportError:
