@@ -357,3 +357,10 @@ try:
 except ImportError:
     HAS_PYMUPDF = False
     print("❌ Warning: PyMuPDF not installed. Install with 'pip install pymupdf'")
+try:
+        with fitz.open(pdf_path) as doc:
+            for page in doc:
+                text += page.get_text()
+    except Exception as e:
+        logging.error(f"Error reading PDF {pdf_path}: {e}")
+    return text
