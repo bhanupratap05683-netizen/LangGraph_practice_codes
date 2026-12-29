@@ -183,10 +183,7 @@ csv_columns = [
     except Exception as e:
         logging.error(f"Failed to write CSV: {e}")
 def chunk_list(lst: list, chunk_size: int):
-    """Yield successive chunk_size-sized chunks from lst (Batch Chunking)."""
-    for i in range(0, len(lst), chunk_size):
-        yield lst[i:i + chunk_size]
-try:
+    """Yield successive chunk_size-sized chunks from lst (Batch Chunking).""
     from tqdm.asyncio import tqdm_asyncio
     HAS_TQDM = True
 except ImportError:
