@@ -346,3 +346,6 @@ async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> 
     async with semaphore:
         file_name = os.path.basename(pdf_path)
       
+def extract_phone_fallback(text: str) -> str:
+    match = re.search(r"(\+?\d{1,3}[-.\s]?)?(\(?\d{3,5}\)?[-.\s]?)?\d{3,5}[-.\s]?\d{4,5}", text)
+    return match.group(0).strip() if match else ""
