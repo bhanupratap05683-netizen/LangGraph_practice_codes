@@ -170,10 +170,7 @@ class MatchEvaluation(BaseModel):
     missing_skills: List[str] = Field(description="List of specific skills mentioned in the job description but missing from the resume")
 csv_columns = [
         "rank", "file_name", "name", "email", "phone", "years_of_experience", 
-        "match_score", "skills", "reasons_for_match", "reasons_for_mismatch", 
-        "missing_skills", "status"
-    ]
-    
+        "match_sco
     try:
         with open(OUTPUT_CSV, mode='w', newline='', encoding='utf-8') as f:
             writer = csv.DictWriter(f, fieldnames=csv_columns)
