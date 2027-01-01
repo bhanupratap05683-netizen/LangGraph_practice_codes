@@ -330,11 +330,7 @@ try:
                 text += page.get_text()
     except Exception as e:
         logging.error(f"Error reading PDF {pdf_path}: {e}")
-    return text
-async def process_single_resume(pdf_path: str, semaphore: asyncio.Semaphore) -> dict:
-    """Processes a single resume with concurrency control."""
-    async with semaphore:
-        file_name = os.path.basename(pdf_path)
+    return text)
       
 def extract_phone_fallback(text: str) -> str:
     match = re.search(r"(\+?\d{1,3}[-.\s]?)?(\(?\d{3,5}\)?[-.\s]?)?\d{3,5}[-.\s]?\d{4,5}", text)
