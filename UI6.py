@@ -340,4 +340,10 @@ def chunk_text(text: str, max_words: int = 3000) -> str:
     Text Chunking: Truncates text if it exceeds a reasonable word limit.
     Prevents context window overflow while retaining the most critical info (usually at the top of resumes).
     """
+async def main_async():
+    # 1. Validate Input Folder
+    if not os.path.isdir(INPUT_FOLDER):
+        os.makedirs(INPUT_FOLDER, exist_ok=True)
+        logging.error(f"Input folder '{INPUT_FOLDER}' was missing. It has been created. Please add PDF resumes and run again.")
+        return
     
