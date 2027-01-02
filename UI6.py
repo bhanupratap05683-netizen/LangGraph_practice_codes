@@ -161,8 +161,6 @@ async def match_resume_to_job_async(
         if res["status"] == "Success":
             print(f"Rank #{res['rank']:<2} | Score: {res['match_score']:<3}/100 | Name: {res['name']:<20} | File: {res['file_name']}")
             print(f"  ↳ Skills: {res['skills']}")
-            print(f"  ↳ Match:  {res['reasons_for_match'][:120]}...")
-            print("-" * 90)
 class MatchEvaluation(BaseModel):
     match_score: int = Field(description="Match score between 0 and 100")
     reasons_for_match: List[str] = Field(description="List of reasons why the resume matches the job description")
